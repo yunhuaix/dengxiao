@@ -1,0 +1,48 @@
+# 构建说明
+
+## 目录
+
+- `内核/`：键盘灯效内核源码，输出 `键盘灯效控制.dll`
+- `界面/`：WinForms 外壳，资源 `kernel.bin` 以逻辑名 `KbSkin.Original.dll` 内嵌
+- `界面/src/`：外壳源码
+- `界面/kernel.bin`：当前正式版内嵌的内核
+
+## 用 dotnet SDK 构建
+
+```bat
+cd /d 当前目录
+build.bat
+```
+
+输出：
+
+```text
+界面\out\键盘灯效控制-v1.0.2.5.exe
+```
+
+## 只重新编译界面（csc）
+
+```powershell
+$root = "界面"
+$csc = "C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+$files = @(
+  "AssemblyInfo.cs","Theme.cs","Native.cs","Original.cs",
+  "BaseForm.cs","PopupForm.cs","SkinView.cs","Host.cs","Program.cs"
+) | ForEach-Object { Join-Path $root ("src\" + $_) }
+
+& $csc /target:winexe /platform:anycpu /optimize+ /codepage:65001 `
+  "/win32icon:$root\newapp.ico" `
+  "/win32manifest:$root\src\app.manifest" `
+  "/resource:$root\kernel.bin,KbSkin.Original.dll" `
+  /reference:System.dll /reference:System.Core.dll `
+  /reference:System.Drawing.dll /reference:System.Windows.Forms.dll `
+  "/out:界面\out\键盘灯效控制-v1.0.2.5.exe" $files
+```
+
+测试版把 `app.manifest` 换成 `app.test.manifest`，输出文件名可另取；正式版必须使用带
+`requireAdministrator` 的清单。
+
+## 内核
+
+`界面/kernel.bin` 只接受键盘 `PID=600B`。不要改回多 PID 候选或灯带回退，
+否则会出现“界面显示运行中、键盘不亮”的错误连接。

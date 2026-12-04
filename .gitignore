@@ -1,0 +1,9 @@
+# Build output
+内核/out/
+界面/out/
+bin/
+obj/
+*.pdb
+*.user
+*.suo
+.vs/
