@@ -1,0 +1,3 @@
+df7a3b2b453337fa3d5394097cbb1445500e2a3eb0605fb9865ecaff121d7b4f  release/键盘灯效控制-v1.0.2.5.exe
+b1677d78346f02aa0ffaff28c796ba8f292ff801ec1a646909357a8298e372d2  release/键盘灯效控制-v1.0.2.5.exe.config
+611fec61c71bf09fda0fa85f3d2b45594a0efd32a725d1f68305515db13929b0  docs/preview.png
